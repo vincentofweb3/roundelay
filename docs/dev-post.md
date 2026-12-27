@@ -28,11 +28,19 @@ The whole thing runs locally as an Electron app (Windows, macOS and Linux). Ther
 
 ## Demo
 
-[![Watch the 97-second Roundelay demo (camera-free replay mode)](https://raw.githubusercontent.com/vincentofweb3/roundelay/main/docs/screenshots/ghost-loop.jpg)](https://github.com/vincentofweb3/roundelay/releases/download/v1.0.0/roundelay-demo-replay.mp4)
+{% embed https://www.youtube.com/watch?v=PAXJHszNlm0 %}
 
-**▶ [Watch or download the demo (MP4, 97 s, 1440×900, silent)](https://github.com/vincentofweb3/roundelay/releases/download/v1.0.0/roundelay-demo-replay.mp4)** · [release page](https://github.com/vincentofweb3/roundelay/releases/tag/v1.0.0)
+**▶ [Watch the 2½-minute demo on YouTube](https://youtu.be/PAXJHszNlm0)** — live camera mode first, then the camera-free replay.
 
-**About this clip, plainly:** the video was recorded in Roundelay's built-in **replay mode**, which drives the real game with a synthetic breath recording instead of a webcam. I did not want to publish webcam footage of myself or anyone else, and I did not want to dress up a synthetic signal as a live camera session. The corner badge reads **"Replaying a recording"** for the whole clip. It shows the consent screen, tuning, the balloons moving with the incoming chest-movement trace, the **Live signals** panel, the recorded loop coming back as a ghost in balloon 2, and the Flight 1 finale.
+[![Watch the Roundelay demo on YouTube](https://raw.githubusercontent.com/vincentofweb3/roundelay/main/docs/screenshots/playing-signals.jpg)](https://youtu.be/PAXJHszNlm0)
+
+**What the video shows, plainly**
+
+- **0:00–0:52 — intro and live camera mode (Part 1).** Footage from one real webcam session on the Windows build machine, running Presage SmartSpectra SDK 3.5.0. SmartSpectra learns my breathing (6% → 98%) while the setup card shows **Connected to Presage** and **Breathing found**, then Flight 3 starts. The `Camera on` badge stays visible, the orange line is the SDK's live chest-movement trace, and the balloons answer it. There is one labelled jump cut at about 0:23 where the camera paused on that slow laptop. No face is shown and audio is muted; the brief "camera is running slowly" hint is the SDK's own validation message. The live trace lifts Balloon 1, then Balloon 2 replays the recorded loop as a ghost and is caught.
+- **0:52–2:23 — camera-free replay (Part 2).** Roundelay's built-in replay mode drives the same game with a synthetic breath recording — no webcam, no API key. The corner badge reads **"Replaying a recording"** throughout. It shows the consent screen, tuning, the balloons moving with the incoming trace, the **Live signals** panel, the recorded loop coming back as a ghost in balloon 2, and the Flight 1 finale.
+- **2:23–2:30 — how it works and how to run it.**
+
+**About the live part's limits, plainly:** the live footage comes from a single real session on a 2015 i7-5500U laptop, where the camera paused repeatedly during play. The live segment uses clean stretches joined by one labelled jump cut and ends as Balloon 3 begins; it does not show the whole flight. The **Live signals** side panel was not opened in that session, so the panel appears in the replay part — the live part itself shows the SDK setup checks, the live chest trace in the tuning card and in-play panel, and the balloon responses. The 97-second replay-only MP4 is also on the [v1.0.0 release](https://github.com/vincentofweb3/roundelay/releases/tag/v1.0.0).
 
 **Live-mode evidence:** the same event path is fed in camera mode by the real SDK. [`docs/live-run-report.txt`](https://github.com/vincentofweb3/roundelay/blob/main/docs/live-run-report.txt) is the signal report copied from a real Windows webcam session on the build machine (Intel i7-5500U):
 
@@ -41,7 +49,7 @@ The whole thing runs locally as an Electron app (Windows, macOS and Linux). Ther
 - a learned lamp match of **−0.61 at 1300 ms late**, so the game could map the unsigned trace to breaths;
 - validation codes seen live, including **code 11** (frame rate low, 743 frames) and **code 14** (frame rate too low to measure reliably: the camera was opened 3 times and lost twice, and the session recorded `flights done 2`).
 
-That old i7-5500U machine is exactly why the app shows the SDK's validation hints, steps the camera picture down on repeated low-frame-rate stops, pauses and resumes when readings stop, and offers a camera-free Space-bar mode. `npm run demo` reproduces the video's replay on any computer with no key and no camera; `npm test` runs 25 tests.
+That old i7-5500U machine is exactly why the app shows the SDK's validation hints, steps the camera picture down on repeated low-frame-rate stops, pauses and resumes when readings stop, and offers a camera-free Space-bar mode. `npm run demo` reproduces the replay part on any computer with no key and no camera; `npm test` runs 25 tests.
 
 ## Code
 
@@ -96,7 +104,7 @@ What the game does with each callback:
 
 **When the camera struggles.** [`src/policy.js`](https://github.com/vincentofweb3/roundelay/blob/main/src/policy.js) turns SDK error codes into decisions. Bad key, bad config, missing credits or unavailable metrics stop immediately with a plain explanation. Recoverable stops back off (0.7 s → 8 s, giving up after six failures without a reading). Repeated low-frame-rate stops (code 14) step the requested camera size down 640×480 → 640×360 → 320×240, and code 7 returns it to 640×480. Recorded loops are kept while the current one restarts after a dropout.
 
-**Replay mode** (`npm run demo`, `--replay <file>`, `--record <file>`) uses [`packages/breath-ghost`](https://github.com/vincentofweb3/roundelay/tree/main/packages/breath-ghost) to record and replay the numeric `breath`, `rate` and `picture` events with their real timing. It enters the same state machine as camera mode, which is why the demo video could exercise tuning, the Live signals panel and the ghost hand-off without pretending a synthetic signal was live.
+**Replay mode** (`npm run demo`, `--replay <file>`, `--record <file>`) uses [`packages/breath-ghost`](https://github.com/vincentofweb3/roundelay/tree/main/packages/breath-ghost) to record and replay the numeric `breath`, `rate` and `picture` events with their real timing. It enters the same state machine as camera mode, which is why the replay part of the demo video could exercise tuning, the Live signals panel and the ghost hand-off without pretending a synthetic signal was live.
 
 ## Prize Categories
 
