@@ -6,6 +6,8 @@ Roundelay is a puzzle game played with your breathing. You fly one balloon for a
 
 Built for the [Presage SmartSpectra SDK Challenge: Round Two](https://dev.to/challenges/presage-2026-12-09).
 
+**DEV submission post:** [Roundelay: a balloon puzzle flown by your breath and your own recorded ghost](https://dev.to/vincentt/roundelay-a-balloon-puzzle-flown-by-your-breath-and-your-own-recorded-ghost-571n).
+
 **Demo video (2½ min):** [watch on YouTube](https://youtu.be/PAXJHszNlm0). **Part 1** is a real webcam session with the Presage SmartSpectra SDK (face not shown, audio muted, one labelled jump cut where the camera paused on a slow laptop); **Part 2** is the camera-free replay, clearly labelled **"Replaying a recording"** throughout. The [97-second replay-only MP4](https://github.com/vincentofweb3/roundelay/releases/download/v1.0.0/roundelay-demo-replay.mp4) is still on the [v1.0.0 release](https://github.com/vincentofweb3/roundelay/releases/tag/v1.0.0), and live-run numbers are in [`docs/live-run-report.txt`](docs/live-run-report.txt).
 
 ![Roundelay: a balloon replaying your last loop while you fly the next one, with the Live signals panel open](docs/screenshots/playing-signals.jpg)

@@ -5,6 +5,7 @@ Challenge: <https://dev.to/challenges/presage-2026-12-09>
 
 ## What is already in place
 
+- **Published DEV post:** <https://dev.to/vincentt/roundelay-a-balloon-puzzle-flown-by-your-breath-and-your-own-recorded-ghost-571n> — tags `presagechallenge`, `devchallenge`; YouTube embed and cover image render; AI Tooling Usage Disclosure set to **AI-assisted**; sections include What I Built, Demo, Code, How It Responds to Human Signals, Prize Categories (both), Consent and Data Handling, Credits and AI Use.
 - Public repo: <https://github.com/vincentofweb3/roundelay> (MIT, `main` branch, topics set).
 - **Full demo video (2:30, YouTube):** <https://youtu.be/PAXJHszNlm0> — Part 1 is a real webcam session with the Presage SmartSpectra SDK 3.5.0; Part 2 is the camera-free replay, labelled **"Replaying a recording"** throughout. 1440×900, 30 fps, H.264, silent, 27 MB. Upload copy: `C:\Users\hp\Downloads\roundelay-demo-full.mp4`.
 - Standalone live clip (0:59, optional): `C:\Users\hp\Downloads\roundelay-live-clip.mp4`.
@@ -40,9 +41,12 @@ The full demo is on YouTube: <https://youtu.be/PAXJHszNlm0>.
 
 ## 3. Final checks
 
-- [ ] Post published/updated with tags `devchallenge` and `presagechallenge`.
-- [ ] Demo section embeds or links <https://youtu.be/PAXJHszNlm0>.
-- [ ] Repo link, video links and images load while logged out.
-- [ ] Consent and Data Handling section is present and unedited in substance.
-- [ ] Both prize categories are noted (already in the post).
-- [ ] After publishing, add the post URL to the repo README or release notes if you like.
+- [x] Post published/updated with tags `devchallenge` and `presagechallenge` (verified via DEV API: `tag_list = presagechallenge, devchallenge`).
+- [x] Demo section embeds <https://youtu.be/PAXJHszNlm0> (verified: YouTube iframe in rendered post and screenshot).
+- [x] Repo link, video links and images load while logged out.
+- [x] Consent and Data Handling section is present and complete.
+- [x] Both prize categories are noted (Best Game or Interactive Experience; Best Accessibility or Wellbeing Use).
+- [x] AI Tooling Usage Disclosure set to AI-assisted (`some_ai`).
+- [x] Post URL added to the repo README and release notes.
+
+**Nothing else is required for submission.** The post is live with the required challenge tag; the deadline is December 28, 2026, 07:59 UTC. Avoid editing the post further unless fixing a real error.
