@@ -24,9 +24,22 @@ The lantern crosses only when one balloon is high and the next is low. One body 
 | 4 | 3 | Opposite, then in step |
 | 5 | 3 | All three loops in step |
 
-## Try it (for judges and reviewers)
+## Judge's guide
 
-No account or login is needed for the game itself.
+Everything needed to review Roundelay is in this repo. No account or login is needed for the game itself; replay needs no key and no webcam, and live camera mode uses your own free SmartSpectra API key.
+
+| To check | Where |
+|---|---|
+| What it is and why it needs a live signal | [Why it needs a real signal](#why-it-needs-a-real-signal) and the [submission post](https://dev.to/vincentt/roundelay-a-balloon-puzzle-flown-by-your-breath-and-your-own-recorded-ghost-571n) |
+| Demo video (2½ min) | [YouTube](https://youtu.be/PAXJHszNlm0): live camera mode first, labelled camera-free replay second |
+| Run the game without a key or camera (about 3 minutes) | [1. Watch the camera-free replay](#1-watch-the-camera-free-replay-about-3-minutes-no-key-no-webcam) |
+| Play live with SmartSpectra | [2. Play live with the real SmartSpectra signal](#2-play-live-with-the-real-smartspectra-signal) |
+| Verify the SDK integration | [How SmartSpectra is used](#how-smartspectra-is-used) and [`src/sense.js`](src/sense.js) |
+| Architecture and implementation | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| Real webcam session numbers | [`docs/live-run-report.txt`](docs/live-run-report.txt) |
+| Consent and data handling | [Consent and data handling](#consent-and-data-handling) and the DEV post |
+| Tests | [3. Run the tests](#3-run-the-tests): 25 passing (`npm test`) |
+| Submission checklist and post copy | [`docs/SUBMIT.md`](docs/SUBMIT.md), [`docs/dev-post.md`](docs/dev-post.md) |
 
 ### 1. Watch the camera-free replay (about 3 minutes, no key, no webcam)
 
@@ -107,6 +120,8 @@ npm test
 - **[`app/app.js`](app/app.js)** is the UI and state machine: consent → framing → tuning → play → lost/resume → finale, the Live signals panel, and the signal report. **`app/scene.js`** draws the balloons, ropes, lantern and breath chart on canvas; **`app/sound.js`** synthesises music and burner sounds in code.
 - **[`packages/breath-ghost`](packages/breath-ghost)** is the small recorder/replayer used by `--record` and `--replay`. It records the numeric events (`breath`, `rate`, `picture`) with their real timing; recordings never contain pictures.
 
+For process boundaries, the full event flow, the retry policy and privacy controls, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
 ## Consent and data handling
 
 The full submission disclosure is in the DEV post. In short:
@@ -171,7 +186,7 @@ packages/breath-ghost/   record/replay numeric signal events with real timing
 samples/demo-take.jsonl  synthetic 120 s breath-ghost take used by `npm run demo`
 scripts/make-demo-take.js generator for the synthetic take
 test/                node:test suites (25 tests)
-docs/                screenshots and the real-run signal report
+docs/                architecture, screenshots, real-run signal report, submission notes and post copy
 ```
 
 ## Credits and AI use

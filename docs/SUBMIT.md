@@ -6,7 +6,7 @@ Challenge: <https://dev.to/challenges/presage-2026-12-09>
 ## What is already in place
 
 - **Published DEV post:** <https://dev.to/vincentt/roundelay-a-balloon-puzzle-flown-by-your-breath-and-your-own-recorded-ghost-571n> — tags `presagechallenge`, `devchallenge`; YouTube embed and cover image render; AI Tooling Usage Disclosure set to **AI-assisted**; sections include What I Built, Demo, Code, How It Responds to Human Signals, Prize Categories (both), Consent and Data Handling, Credits and AI Use.
-- Public repo: <https://github.com/vincentofweb3/roundelay> (MIT, `main` branch, topics set).
+- Public repo: <https://github.com/vincentofweb3/roundelay> (MIT, `main` branch, topics set). Judges start at the **Judge's guide** in [`README.md`](../README.md); technical details are in [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
 - **Full demo video (2:30, YouTube):** <https://youtu.be/PAXJHszNlm0> — Part 1 is a real webcam session with the Presage SmartSpectra SDK 3.5.0; Part 2 is the camera-free replay, labelled **"Replaying a recording"** throughout. 1440×900, 30 fps, H.264, silent, 27 MB. Upload copy: `C:\Users\hp\Downloads\roundelay-demo-full.mp4`.
 - Standalone live clip (0:59, optional): `C:\Users\hp\Downloads\roundelay-live-clip.mp4`.
 - Replay-only MP4 on the GitHub release: <https://github.com/vincentofweb3/roundelay/releases/download/v1.0.0/roundelay-demo-replay.mp4> (97 s; also in the workspace root and `C:\Users\hp\Downloads\`).
