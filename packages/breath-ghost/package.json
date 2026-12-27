@@ -1,0 +1,1 @@
+{ "name": "breath-ghost", "version": "0.1.0", "description": "Record a live SmartSpectra signal once and replay it with real timing. No camera, key or credits needed.", "main": "index.js", "license": "MIT" }

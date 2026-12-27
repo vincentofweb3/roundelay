@@ -1,0 +1,7 @@
+node_modules/
+roundelay-report.txt
+*.jsonl
+!samples/demo-take.jsonl
+*.log
+.env
+capture/

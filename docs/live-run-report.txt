@@ -1,0 +1,11 @@
+ROUNDELAY SIGNAL REPORT
+Intel(R) Core(TM) i7-5500U CPU @ 2.40GHz, 4 threads | win32 10.0.19045
+Camera pictures accepted: 26.5/s typical, 0/s lowest | delay 15 ms typical
+First reading: 16 s | camera opened 3 times, lost 2, last: 14: SmartSpectra stopped because the frame rate stayed too low to measure reliably.
+Lamp match: -0.61, 1300 ms late | rate 12.5 (confidence 58) | loop 20 s
+Picture codes: 0x1987, 1x4, 2x20, 7x2326, 11x743 | drawing 0.6 ms | screen finale, flights done 2
+  | smartspectra.cc:1659] Device key provisioning did not complete; continuing with locally-available models. Remote EMD model delivery is unavailable this session: NCryptDecrypt(size) failed: Invalid flags specified. (-2146893815)
+  | landmark_projection_calculator.cc:78] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+  | usage_tracker.cc:451] Failed to reinitialize continuous session.
+  | usage_tracker.cc:177] Usage teardown drain timed out with 2 batch(es) undelivered; that usage is not billed.
+  | smartspectra.cc:2034] InsightSession::UpdateMetrics failed: Cannot load local device key material required for pairing: NCryptDecrypt(size) failed: Invalid flags specified. (-2146893815)

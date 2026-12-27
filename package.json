@@ -1,0 +1,19 @@
+{
+  "name": "roundelay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A breathing puzzle game where you work with ghosts of your own breath. Built on the Presage SmartSpectra SDK.",
+  "license": "MIT",
+  "main": "src/main.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/start.js",
+    "demo": "node src/start.js --replay samples/demo-take.jsonl",
+    "make:demo": "node scripts/make-demo-take.js",
+    "test": "node --test test/core.test.js test/breath.test.js"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0",
+    "electron": "43.8.1"
+  }
+}
